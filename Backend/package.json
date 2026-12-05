@@ -1,0 +1,12 @@
+{
+  "name": "metrosangam-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend foundation for MetroSangam",
+  "type": "module",
+  "scripts": {},
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
+
