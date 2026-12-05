@@ -1,0 +1,13 @@
+{
+  "totalMetroSangamStations": 274,
+  "sourceFeatures": 272,
+  "matched": 270,
+  "missing": [
+    "Bhalaswa",
+    "Deepali Chowk",
+    "Haiderpur Village",
+    "Uttari Pitampura-Prashant Vihar"
+  ],
+  "ambiguous": [],
+  "requiresManualVerification": true
+}
