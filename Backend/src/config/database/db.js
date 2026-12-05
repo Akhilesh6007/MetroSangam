@@ -22,9 +22,23 @@ const connectDB = async () => {
       `Database Name: ${mongoose.connection.name}`
     );
   } catch (error) {
+    const localDatabase = /(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/])/.test(
+      process.env.MONGO_URI || ""
+    );
+    const knownTypes = [
+      "MongooseServerSelectionError",
+      "MongoServerError",
+      "MongoParseError",
+      "MongoNetworkError",
+      "MongoNetworkTimeoutError",
+    ];
     console.error(
       "❌ MongoDB Connection Failed:",
-      "Check MONGO_URI, database credentials, and network access"
+      !process.env.MONGO_URI ? "MONGO_URI is missing" :
+        localDatabase ? "MONGO_URI targets a local database; a hosted database is required on Render" :
+          "Check database credentials and network access",
+      knownTypes.includes(error.name) ? error.name : "Database initialization error",
+      Number.isInteger(error.code) ? `code=${error.code}` : ""
     );
     throw error;
   }
