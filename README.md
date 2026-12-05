@@ -112,8 +112,3 @@ The buttons for routes, matching and accounts intentionally display a “coming 
 - Complete: React/Vite/Tailwind frontend foundation
 - Complete: responsive MetroSangam landing page
 - Not implemented by design: backend server, database, authentication, REST and GraphQL APIs
-
-## Next phases
-
-Phase 2 will add the Node.js and Express application, API configuration, health/error middleware and the MongoDB/Mongoose connection. Later phases will implement authentication, route planning, trips, matching, chat and notifications.
-
