@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MetroSangam mark</title>
+  <rect width="64" height="64" rx="18" fill="#dc2626"/>
+  <path d="M17 43V21c0-4 3-7 7-7h16c4 0 7 3 7 7v22h-6V27l-9 10-9-10v16h-6Z" fill="#fff"/>
+  <circle cx="22" cy="47" r="4" fill="#fbbf24"/>
+  <circle cx="42" cy="47" r="4" fill="#fbbf24"/>
+</svg>
+
