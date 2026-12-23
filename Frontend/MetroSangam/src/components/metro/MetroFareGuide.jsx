@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const FARE_API_URL =
   import.meta.env.VITE_METRO_FARE_URL ||
-  "https://metrosangam-backend.onrender.com/api/metro/fare-slabs";
+  "http://127.0.0.1:8080/api/metro/fare-slabs";
 
 export default function MetroFareGuide() {
   const [fareData, setFareData] = useState(null);

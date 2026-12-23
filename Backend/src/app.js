@@ -3,7 +3,6 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import mongoose from "mongoose";
 
 import tripRoutes from "./routes/tripRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -12,14 +11,10 @@ import tripRequestRoutes from "./routes/tripRequestRoutes.js";
 
 
 import chatRoutes from "./routes/chatRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
 
 const app = express();
-
-// Render terminates TLS at its reverse proxy.
-if (process.env.RENDER === "true") {
-  app.set("trust proxy", 1);
-}
 
 // 1. Security middleware
 app.use(helmet());
@@ -48,17 +43,11 @@ app.use(
 app.use(express.json({ limit: "20kb" }));
 
 // 4. Health check
-app.get("/api/live", (req, res) => {
-  res.json({ success: true, project: "MetroSangam" });
-});
-
 app.get("/api/health", (req, res) => {
-  const ready = mongoose.connection.readyState === 1 && !app.get("shuttingDown");
-  res.status(ready ? 200 : 503).json({
-    success: ready,
+  res.status(200).json({
+    success: true,
     project: "MetroSangam",
-    database: ready ? "connected" : "unavailable",
-    message: ready ? "Backend API is ready" : "Backend API is unavailable",
+    message: "Backend API is running successfully",
   });
 });
 
@@ -69,6 +58,7 @@ app.use("/api/trips", tripRoutes);
 app.use("/api/trip-requests", tripRequestRoutes);
 
 app.use("/api/chats", chatRoutes);
+app.use("/api/ai", aiRoutes);
 
 
 // 6. Handle unknown API endpoints

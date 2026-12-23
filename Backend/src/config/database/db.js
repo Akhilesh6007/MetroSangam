@@ -3,13 +3,20 @@ import mongoose from "mongoose";
 
 const connectDB = async () => {
   try {
-    if (!process.env.MONGO_URI) {
-      throw new Error("MONGO_URI is missing");
+    const connectionUri =
+      process.env.MONGODB_URI || process.env.MONGO_URI;
+
+    if (!connectionUri) {
+      throw new Error("MONGODB_URI or MONGO_URI is missing");
     }
 
-    await mongoose.connect(process.env.MONGO_URI, {
-        dbName: "metrosangam",
-        serverSelectionTimeoutMS: 10000,
+    const configuredDatabase = process.env.MONGO_DB_NAME;
+    const uriDatabase = new URL(connectionUri).pathname.replace(/^\//, "");
+    const databaseName = configuredDatabase || uriDatabase || "metrosangam";
+
+    await mongoose.connect(connectionUri, {
+      dbName: databaseName,
+      serverSelectionTimeoutMS: 10000,
     });
 
     // Verify database responds
@@ -22,23 +29,9 @@ const connectDB = async () => {
       `Database Name: ${mongoose.connection.name}`
     );
   } catch (error) {
-    const localDatabase = /(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/])/.test(
-      process.env.MONGO_URI || ""
-    );
-    const knownTypes = [
-      "MongooseServerSelectionError",
-      "MongoServerError",
-      "MongoParseError",
-      "MongoNetworkError",
-      "MongoNetworkTimeoutError",
-    ];
     console.error(
       "❌ MongoDB Connection Failed:",
-      !process.env.MONGO_URI ? "MONGO_URI is missing" :
-        localDatabase ? "MONGO_URI targets a local database; a hosted database is required on Render" :
-          "Check database credentials and network access",
-      knownTypes.includes(error.name) ? error.name : "Database initialization error",
-      Number.isInteger(error.code) ? `code=${error.code}` : ""
+      error.message
     );
     throw error;
   }

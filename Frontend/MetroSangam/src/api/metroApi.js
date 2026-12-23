@@ -1,7 +1,13 @@
 
-const API_BASE_URL = (
+const LOCAL_API_BASE_URL = "http://127.0.0.1:8080/api";
+const PRODUCTION_API_BASE_URL = "https://metrosangam-backend.onrender.com/api";
+const isLocalBrowser =
+  typeof window !== "undefined" &&
+  ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  "https://metrosangam-backend.onrender.com/api"
+  (isLocalBrowser ? LOCAL_API_BASE_URL : PRODUCTION_API_BASE_URL)
 ).replace(/\/$/, "");
 
 export async function apiRequest(
@@ -220,3 +226,23 @@ export const chatApi = {
       }
     ),
 };
+
+export const aiApi = {
+  status: () => apiRequest("/ai/status"),
+  listConversations: (token, page = 1) =>
+    apiRequest(`/ai/conversations?page=${page}&limit=20`, { token }),
+  getConversation: (id, token) =>
+    apiRequest(`/ai/conversations/${encodeURIComponent(id)}`, { token }),
+  createConversation: (token, title) =>
+    apiRequest("/ai/conversations", { method: "POST", body: { title }, token }),
+  deleteConversation: (id, token) =>
+    apiRequest(`/ai/conversations/${encodeURIComponent(id)}`, { method: "DELETE", token }),
+  send: (message, token, conversationId, signal) =>
+    apiRequest("/ai/chat", {
+      method: "POST",
+      body: { message, conversationId },
+      token,
+      signal,
+    }),
+};
+

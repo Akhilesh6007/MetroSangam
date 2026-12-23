@@ -11,7 +11,7 @@ import InterchangeGuide from "./InterchangeGuide.jsx";
 
 const STATIONS_URL =
   import.meta.env.VITE_METRO_STATIONS_URL ||
-  "https://metrosangam-backend.onrender.com/api/metro/stations";
+  "http://127.0.0.1:8080/api/metro/stations";
 
 const ROUTE_URL =
   import.meta.env.VITE_METRO_ROUTE_URL ||
@@ -216,10 +216,10 @@ export default function RoutePreview({
             </div>
           </div>
 
-
+          
 {/* Visual Metro Route Timeline */}
 
-
+        
 {/* Smart step-by-step interchange instructions */}
 <InterchangeGuide route={route} />
 

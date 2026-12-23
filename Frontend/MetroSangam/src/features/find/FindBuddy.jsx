@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { tripApi, requestApi } from "../../api/metroApi.js";
+import { API_BASE_URL, tripApi, requestApi } from "../../api/metroApi.js";
 import StationAutocomplete from "../../components/metro/StationAutocomplete.jsx";
 import RoutePreview from "../../components/metro/RoutePreview.jsx";
 
@@ -26,7 +26,7 @@ import NearbyMetroStations from "../../components/metro/NearbyMetroStations.jsx"
 // Example: { success: true, stations: [{ name: "Rajiv Chowk" }, ...] }
 const STATIONS_URL =
   import.meta.env.VITE_METRO_STATIONS_URL ||
-  "https://metrosangam-backend.onrender.com/api/metro/stations";
+  `${API_BASE_URL}/metro/stations`;
 
 function normalizeStationName(value) {
   return String(value ?? "").trim().replace(/\s+/g, " ").toLowerCase();
@@ -463,7 +463,7 @@ export default function FindBuddy({
           />
 
 {/* Phase 13: Passenger Fare Information */}
-
+        
 
 
           <label className="space-y-2 text-sm">
@@ -512,7 +512,7 @@ export default function FindBuddy({
         </form>
       </section>
 
-
+      
 <MetroNetworkMap
   sourceStation={tripForm.sourceStation}
   destinationStation={tripForm.destinationStation}

@@ -9,7 +9,7 @@ import {
 
 const ROUTE_URL =
   import.meta.env.VITE_METRO_ROUTE_URL ||
-  "https://metrosangam-backend.onrender.com/api/metro/route";
+  "http://127.0.0.1:8080/api/metro/route";
 
 const COLORS = {
   "Red Line": "#EF4444",

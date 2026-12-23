@@ -3,6 +3,7 @@ import { useState } from "react";
 import AuthModal from "./components/auth/AuthModal.jsx";
 
 import Dashboard from "./components/dashboard/Dashboard.jsx";
+import LandingPage from "./components/LandingPage.jsx";
 
 
 
@@ -30,7 +31,7 @@ const features = [
   },
   {
     icon: "◉",
-    title: "Notifications",
+    title: "Journey management",
     description:
       "Stay informed about requests, trip updates and journey reminders.",
   },
@@ -38,11 +39,7 @@ const features = [
 
 // Temporary placeholder for features not yet
 // integrated into the frontend.
-function announceFutureFeature(feature) {
-  window.alert(
-    `${feature} is coming in a future MetroSangam phase.`
-  );
-}
+function announceFutureFeature() {}
 
 function App() {
   // -------------------------------
@@ -77,7 +74,7 @@ const [dashboardPage, setDashboardPage] = useState("home");
     setAuthMode(null);
   }
 
-
+  
 function handleAuthenticated({ user, token }) {
   if (!user || !token) return;
 
@@ -88,7 +85,7 @@ function handleAuthenticated({ user, token }) {
 }
 
 
-
+  
 function handleSignOut() {
   setSession(null);
   setAuthMode(null);
@@ -101,7 +98,7 @@ function handleSignOut() {
   // Feature navigation
   // -------------------------------
 
-
+  
 function handleFindPartners() {
   if (!isAuthenticated) {
     openLogin();
@@ -119,6 +116,19 @@ function handleFindPartners() {
     );
   }
 
+  function openApp(page = "home") {
+    if (!isAuthenticated) {
+      openLogin();
+      return;
+    }
+    setDashboardPage(page);
+    setShowDashboard(true);
+  }
+
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }
+
 
 if (showDashboard && session?.token) {
   return (
@@ -131,6 +141,21 @@ if (showDashboard && session?.token) {
     />
   );
 }
+
+
+  if (!showDashboard) {
+    return (
+      <LandingPage
+        isAuthenticated={isAuthenticated}
+        setAuthMode={setAuthMode}
+        openApp={openApp}
+        scrollTo={scrollTo}
+        authMode={authMode}
+        onCloseAuth={closeAuthModal}
+        onAuthenticated={handleAuthenticated}
+      />
+    );
+  }
 
 
   return (
@@ -362,8 +387,7 @@ if (showDashboard && session?.token) {
               {/* Development Note */}
 
               <p className="mt-5 text-sm text-slate-500">
-                Route exploration and commuter dashboard
-                integration are coming in upcoming phases.
+                Explore supported routes and manage journeys from your dashboard.
               </p>
 
             </div>
@@ -579,7 +603,7 @@ if (showDashboard && session?.token) {
 
                   <span className="mt-5 inline-block text-xs font-semibold uppercase tracking-wider text-slate-600">
 
-                    Frontend integration pending
+                    Available in MetroSangam
 
                   </span>
 
@@ -608,7 +632,7 @@ if (showDashboard && session?.token) {
           </p>
 
           <p>
-            Frontend authentication integration
+            Independent commuter platform for Delhi Metro riders
           </p>
 
         </div>

@@ -3,7 +3,6 @@ import "dotenv/config";
 
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-import mongoose from "mongoose";
 
 import app from "./app.js";
 import connectDB from "./config/database/db.js";
@@ -76,20 +75,11 @@ httpServer.on("error", (error) => {
 
 const startServer = async () => {
   try {
-    if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
-      throw new Error("PORT must be an integer between 1 and 65535");
-    }
-    if (Buffer.byteLength(process.env.ACCESS_TOKEN_SECRET || "") < 32) {
-      throw new Error("ACCESS_TOKEN_SECRET must contain at least 32 bytes");
-    }
-    if (process.env.NODE_ENV === "production" && !process.env.FRONTEND_URL) {
-      throw new Error("FRONTEND_URL is required in production");
-    }
     // Step 1: Connect MongoDB first.
     await connectDB();
 
     // Step 2: Start the shared HTTP server.
-    httpServer.listen(PORT, "0.0.0.0", () => {
+    httpServer.listen(PORT, () => {
       console.log(
         "================================"
       );
@@ -99,11 +89,11 @@ const startServer = async () => {
       );
 
       console.log(
-        `Server listening on 0.0.0.0:${PORT}`
+        `Server: http://localhost:${PORT}`
       );
 
       console.log(
-        "Readiness endpoint: /api/health"
+        `Health: http://localhost:${PORT}/api/health`
       );
 
       console.log(
@@ -122,30 +112,11 @@ const startServer = async () => {
   } catch (error) {
     console.error(
       "Backend startup failed:",
-      "Check database connectivity and required environment variables"
+      error.message
     );
 
-    await mongoose.disconnect();
-    io.close();
     process.exitCode = 1;
   }
 };
 
 startServer();
-
-let shuttingDown = false;
-async function shutdown() {
-  if (shuttingDown) return;
-  shuttingDown = true;
-  app.set("shuttingDown", true);
-  const timeout = setTimeout(() => process.exit(1), 25000);
-  timeout.unref();
-  io.close(async () => {
-    await mongoose.disconnect();
-    clearTimeout(timeout);
-    process.exitCode = 0;
-  });
-}
-
-process.on("SIGTERM", shutdown);
-process.on("SIGINT", shutdown);

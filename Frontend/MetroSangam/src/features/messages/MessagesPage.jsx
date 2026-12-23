@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL ||
-  "https://metrosangam-backend.onrender.com";
+  "http://127.0.0.1:8080";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -1223,7 +1223,7 @@ export default function MessagesPage({
 
             {/* Chat History */}
 
-
+            
 <div
   ref={chatHistoryRef}
   onScroll={handleHistoryScroll}

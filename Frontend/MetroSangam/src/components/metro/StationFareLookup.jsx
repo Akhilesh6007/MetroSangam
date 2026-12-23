@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const API_URL =
   import.meta.env.VITE_METRO_JOURNEY_FARE_URL ||
-  "https://metrosangam-backend.onrender.com/api/metro/journey-fare";
+  "http://127.0.0.1:8080/api/metro/journey-fare";
 
 const OFFICIAL_URL =
   "https://new.delhimetrorail.com/en";
