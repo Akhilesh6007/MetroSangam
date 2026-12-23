@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { tripApi, requestApi } from "../../api/metroApi.js";
+import { API_BASE_URL, tripApi, requestApi } from "../../api/metroApi.js";
 import StationAutocomplete from "../../components/metro/StationAutocomplete.jsx";
 import RoutePreview from "../../components/metro/RoutePreview.jsx";
 
@@ -26,7 +26,7 @@ import NearbyMetroStations from "../../components/metro/NearbyMetroStations.jsx"
 // Example: { success: true, stations: [{ name: "Rajiv Chowk" }, ...] }
 const STATIONS_URL =
   import.meta.env.VITE_METRO_STATIONS_URL ||
-  "http://127.0.0.1:8080/api/metro/stations";
+  `${API_BASE_URL}/metro/stations`;
 
 function normalizeStationName(value) {
   return String(value ?? "").trim().replace(/\s+/g, " ").toLowerCase();
