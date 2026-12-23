@@ -221,3 +221,22 @@ export const chatApi = {
     ),
 };
 
+export const aiApi = {
+  status: () => apiRequest("/ai/status"),
+  listConversations: (token, page = 1) =>
+    apiRequest(`/ai/conversations?page=${page}&limit=20`, { token }),
+  getConversation: (id, token) =>
+    apiRequest(`/ai/conversations/${encodeURIComponent(id)}`, { token }),
+  createConversation: (token, title) =>
+    apiRequest("/ai/conversations", { method: "POST", body: { title }, token }),
+  deleteConversation: (id, token) =>
+    apiRequest(`/ai/conversations/${encodeURIComponent(id)}`, { method: "DELETE", token }),
+  send: (message, token, conversationId, signal) =>
+    apiRequest("/ai/chat", {
+      method: "POST",
+      body: { message, conversationId },
+      token,
+      signal,
+    }),
+};
+

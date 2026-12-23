@@ -12,6 +12,7 @@ import RequestsPage from "../../features/requests/RequestsPage.jsx";
 
 
 import MessagesPage from "../../features/messages/MessagesPage.jsx";
+import AICopilot from "../../features/ai/AICopilot.jsx";
 
 
 
@@ -22,6 +23,7 @@ const navigation = [
   { id: "trips", label: "My Trips", icon: "▤" },
   { id: "requests", label: "Requests", icon: "↗" },
   { id: "messages", label: "Messages", icon: "✉" },
+  { id: "ai", label: "AI Copilot", icon: "✦" },
   { id: "profile", label: "Profile", icon: "◎" },
 ];
 
@@ -39,6 +41,7 @@ export default function Dashboard({
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [moreOpen, setMoreOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -83,9 +86,9 @@ export default function Dashboard({
   const displayName = profile?.name || "Rider";
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white md:flex">
+    <div className="dashboard-shell min-h-screen bg-slate-950 text-white md:flex">
       {/* Sidebar */}
-      <aside className="border-b border-white/10 bg-slate-900/70 md:min-h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r">
+      <aside className="hidden border-b border-white/10 bg-slate-900/70 md:block md:min-h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-5 py-6">
           <div className="flex items-center gap-3">
             <img
@@ -175,7 +178,7 @@ export default function Dashboard({
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl space-y-8 px-5 py-8 sm:px-8">
+        <main className="mx-auto max-w-6xl space-y-8 px-4 pb-28 pt-6 sm:px-8 sm:py-8 md:pb-8">
           {error && (
             <div
               role="alert"
@@ -318,6 +321,8 @@ export default function Dashboard({
                     />
                     )}
 
+          {page === "ai" && <AICopilot token={token} />}
+
 
 
 
@@ -418,6 +423,16 @@ export default function Dashboard({
           )}
         </main>
       </div>
+
+      <nav className="mobile-dashboard-nav md:hidden" aria-label="Mobile dashboard navigation">
+        {[navigation[0], navigation[1], navigation[5], navigation[2]].map((item) => (
+          <button type="button" key={item.id} onClick={() => { setPage(item.id); setMoreOpen(false); }} aria-current={page === item.id ? "page" : undefined} className={page === item.id ? "active" : ""}>
+            <span aria-hidden="true">{item.icon}</span><small>{item.id === "find" ? "Buddy" : item.label.replace("My ", "")}</small>
+          </button>
+        ))}
+        <button type="button" className={moreOpen || ["requests", "messages", "profile"].includes(page) ? "active" : ""} aria-expanded={moreOpen} onClick={() => setMoreOpen((value) => !value)}><span aria-hidden="true">•••</span><small>More</small></button>
+      </nav>
+      {moreOpen && <div className="mobile-more-menu md:hidden" role="menu"><p>More MetroSangam</p>{navigation.filter((item) => ["requests", "messages", "profile"].includes(item.id)).map((item) => <button type="button" role="menuitem" key={item.id} onClick={() => { setPage(item.id); setMoreOpen(false); }}><span aria-hidden="true">{item.icon}</span>{item.label}</button>)}<button type="button" role="menuitem" onClick={onSignOut}><span aria-hidden="true">↪</span>Sign out</button><button type="button" role="menuitem" onClick={() => { setMoreOpen(false); onBack(); }}><span aria-hidden="true">←</span>Back to website</button></div>}
     </div>
   );
 }

@@ -3,13 +3,20 @@ import mongoose from "mongoose";
 
 const connectDB = async () => {
   try {
-    if (!process.env.MONGO_URI) {
-      throw new Error("MONGO_URI is missing");
+    const connectionUri =
+      process.env.MONGODB_URI || process.env.MONGO_URI;
+
+    if (!connectionUri) {
+      throw new Error("MONGODB_URI or MONGO_URI is missing");
     }
 
-    await mongoose.connect(process.env.MONGO_URI, {
-        dbName: "metrosangam",
-        serverSelectionTimeoutMS: 10000,
+    const configuredDatabase = process.env.MONGO_DB_NAME;
+    const uriDatabase = new URL(connectionUri).pathname.replace(/^\//, "");
+    const databaseName = configuredDatabase || uriDatabase || "metrosangam";
+
+    await mongoose.connect(connectionUri, {
+      dbName: databaseName,
+      serverSelectionTimeoutMS: 10000,
     });
 
     // Verify database responds

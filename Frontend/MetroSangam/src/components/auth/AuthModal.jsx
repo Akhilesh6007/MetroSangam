@@ -137,7 +137,7 @@ export default function AuthModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-title"
-        className="relative w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-6 text-white shadow-2xl shadow-black/50 sm:p-8"
+        className="auth-dialog-shell relative w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-6 text-white shadow-2xl shadow-black/50 sm:p-8"
       >
         <button
           type="button"

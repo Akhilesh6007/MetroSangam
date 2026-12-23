@@ -11,6 +11,7 @@ import tripRequestRoutes from "./routes/tripRequestRoutes.js";
 
 
 import chatRoutes from "./routes/chatRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
 
 const app = express();
@@ -57,6 +58,7 @@ app.use("/api/trips", tripRoutes);
 app.use("/api/trip-requests", tripRequestRoutes);
 
 app.use("/api/chats", chatRoutes);
+app.use("/api/ai", aiRoutes);
 
 
 // 6. Handle unknown API endpoints
