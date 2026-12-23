@@ -10,6 +10,8 @@ export const API_BASE_URL = (
   (isLocalBrowser ? LOCAL_API_BASE_URL : PRODUCTION_API_BASE_URL)
 ).replace(/\/$/, "");
 
+export const API_ORIGIN = API_BASE_URL.replace(/\/api$/, "");
+
 export async function apiRequest(
   endpoint,
   {

@@ -18,6 +18,7 @@ import SelectedJourneyOverlay from "./SelectedJourneyOverlay.jsx";
 
 
 import "leaflet/dist/leaflet.css";
+import { API_BASE_URL } from "../../api/metroApi.js";
 
 // ==========================================
 // MetroSangam - Interactive Delhi Metro Map
@@ -26,7 +27,7 @@ import "leaflet/dist/leaflet.css";
 // Existing MetroSangam backend endpoint
 const NETWORK_API_URL =
   import.meta.env.VITE_METRO_NETWORK_URL ||
-  "http://127.0.0.1:8080/api/metro/network";
+  `${API_BASE_URL}/metro/network`;
 
 // Geographic coordinates copied to public/data
 const STATION_GEOJSON_URL =

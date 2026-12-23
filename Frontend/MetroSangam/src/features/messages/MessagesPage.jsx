@@ -3,11 +3,11 @@ import { io } from "socket.io-client";
 
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL ||
-  "http://127.0.0.1:8080";
+  API_ORIGIN;
 
 import { useEffect, useRef, useState } from "react";
 
-import { chatApi } from "../../api/metroApi.js";
+import { API_ORIGIN, chatApi } from "../../api/metroApi.js";
 
 
 

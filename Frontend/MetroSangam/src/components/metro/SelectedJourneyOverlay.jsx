@@ -6,10 +6,11 @@ import {
   Popup,
   useMap,
 } from "react-leaflet";
+import { API_BASE_URL } from "../../api/metroApi.js";
 
 const ROUTE_URL =
   import.meta.env.VITE_METRO_ROUTE_URL ||
-  "http://127.0.0.1:8080/api/metro/route";
+  `${API_BASE_URL}/metro/route`;
 
 const COLORS = {
   "Red Line": "#EF4444",

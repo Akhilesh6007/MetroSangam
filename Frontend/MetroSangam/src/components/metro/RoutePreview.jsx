@@ -5,13 +5,14 @@ import { useEffect, useState } from "react";
 import RouteTimeline from "./RouteTimeline.jsx";
 
 import InterchangeGuide from "./InterchangeGuide.jsx";
+import { API_BASE_URL } from "../../api/metroApi.js";
 
 
 
 
 const STATIONS_URL =
   import.meta.env.VITE_METRO_STATIONS_URL ||
-  "http://127.0.0.1:8080/api/metro/stations";
+  `${API_BASE_URL}/metro/stations`;
 
 const ROUTE_URL =
   import.meta.env.VITE_METRO_ROUTE_URL ||
